@@ -37,6 +37,20 @@ resource "azurerm_network_security_rule" "allow_https_from_vnet" {
   network_security_group_name = azurerm_network_security_group.test.name
 }
 
+resource "azurerm_network_security_rule" "allow_ssh_from_vnet" {
+  name                        = "Allow-SSH-From-MY-IP"
+  priority                    = 110
+  direction                   = "Inbound"
+  access                      = "Allow"
+  protocol                    = "Tcp"
+  source_port_range           = "*"
+  destination_port_range      = "22"
+  source_address_prefix       = var.my_ip
+  destination_address_prefix  = "*"
+  resource_group_name         = azurerm_resource_group.sandbox.name
+  network_security_group_name = azurerm_network_security_group.test.name
+}
+
 resource "azurerm_subnet_network_security_group_association" "test" {
   subnet_id                 = azurerm_subnet.test.id
   network_security_group_id = azurerm_network_security_group.test.id
