@@ -14,9 +14,16 @@
 **Learned:** That the cloud isn't as scary as it looks. I used to think I could never understand it but after learning how computers work in general, it has allowed me to map my knowledge and apply it to understand better.
 **Next:** Phase 2, Learning how to create and delete these resouces using Terraform.
 
-## 2026-12-21: Phase 2 (Azure by hand)
-**Did:** : Rebuilt Phase 1 in Terraform from your laptop, using local state: a provider block, a resource group, a VNet, a subnet and an NSG.
-**Broke:** N/A
-**Fixed:** N/A
-**Learned:** That Terraform can only understand what it changes. If you create a new rule in Azure and then check on terraform it will say nothing has changed.
-**Next:** Phase 3
+## 2026-12-21: Phase 2A (first Terraform config)
+**Did:** Rebuilt Phase 1 as Terraform code on my Mac using local state: resource group, VNet, subnet, NSG, one rule, and the NSG association. Ran init, plan, apply and destroy, then pushed the code to GitHub.
+**Broke:** `terraform apply` said "No changes" even though I had written all of my code.
+**Fixed:** I hadn't saved `main.tf`, so the file on disk was empty. Terraform reads what's saved, not what's on my screen.
+**Learned:** `plan` previews and `apply` builds. The state file is Terraform's memory and never goes in Git, but the lock file does.
+**Next:** Phase 2B, drift, variables, and breaking the state on purpose.
+
+## 2026-12-22: Phase 2B (drift, variables, and state)
+**Did:** Changed a rule in the portal and watched Terraform catch it. Added variables with a validation that blocks SSH from the whole internet. Moved the state file away on purpose, then repaired it with `terraform import`. Started a rebuild from an empty folder.
+**Broke:** I replaced my HTTPS rule with the SSH rule instead of adding a second one, so Terraform destroyed one and created the other.
+**Fixed:** Restored the state file, added the HTTPS rule back, and ran `plan` again before moving on.
+**Learned:** Terraform only tracks what it manages. A new rule added by hand in the portal doesn't show up in `plan`, but the Activity Log still records it. Also, an NSG does nothing until it's associated with a subnet.
+**Next:** Redo the rebuild with Copilot off, then Phase 3 (remote state).
