@@ -3,6 +3,16 @@ resource "azurerm_resource_group" "state" {
   location = var.location
 }
 
+resource "azurerm_resource_group" "workload" {
+  name     = "rg-tollgate-workload"
+  location = var.location
+}
+
+resource "azurerm_resource_group" "logs" {
+  name     = "rg-tollgate-logs"
+  location = var.location
+}
+
 data "azurerm_client_config" "current" {}
 
 resource "random_string" "suffix" {
@@ -28,7 +38,7 @@ resource "azurerm_storage_account" "state" {
       days = 14
     }
   }
-    lifecycle {
+  lifecycle {
     prevent_destroy = true
   }
 }
