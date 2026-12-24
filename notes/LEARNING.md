@@ -27,3 +27,17 @@
 **Fixed:** Restored the state file, added the HTTPS rule back, and ran `plan` again before moving on.
 **Learned:** Terraform only tracks what it manages. A new rule added by hand in the portal doesn't show up in `plan`, but the Activity Log still records it. Also, an NSG does nothing until it's associated with a subnet.
 **Next:** Redo the rebuild with Copilot off, then Phase 3 (remote state).
+
+## 2026-12-24: Rebuild round 2
+**Did:** Wrote a resource group, VNet, subnet, NSG, SSH rule and association from an empty folder with Copilot off, using only the HashiCorp docs. `plan` showed 6 to add.
+**Broke:** My SSH rule was Outbound with the ports reversed. It planned fine but was the wrong rule. I also used `source_address_prefixes` instead of `source_address_prefix`.
+**Fixed:** Read the rule as a sentence: allow inbound traffic from inside the VNet, on any port, to port 22.
+**Learned:** A clean `plan` means the code is valid, not that it's secure. For inbound rules, the port that matters is the destination port.
+**Next:** Phase 3A.
+
+## 2026-12-24: Phase 3A (remote state)
+**Did:** Built a locked-down storage account with Terraform and moved my state from my Mac into it. Turned off account keys and public access, turned on versioning, and added `prevent_destroy`.
+**Broke:** Wrote `.var` instead of `var.` for my region variable.
+**Fixed:** Corrected the reference to `var.location`.
+**Learned:** Being Owner lets me manage a storage account but not read the files inside it. That takes a separate data role.
+**Next:** Phase 3B, the logging workspace and Activity Log.
