@@ -41,3 +41,10 @@
 **Fixed:** Corrected the reference to `var.location`.
 **Learned:** Being Owner lets me manage a storage account but not read the files inside it. That takes a separate data role.
 **Next:** Phase 3B, the logging workspace and Activity Log.
+
+## 2026-12-24: Phase 3B (logging)
+**Did:** Created resource groups for the pipeline's work and for logs, plus a Log Analytics workspace. Sent the subscription's Activity Log to it.
+**Broke:** Gave three resource groups the same label.
+**Fixed:** Gave each one its own label: state, workload and logs.
+**Learned:** The label is what my code calls a resource. The name is what Azure calls it.
+**Next:** Check the logs with KQL, then Phase 3C (pipeline identities).
