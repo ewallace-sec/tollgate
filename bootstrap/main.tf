@@ -54,3 +54,7 @@ resource "azurerm_role_assignment" "me_state" {
   role_definition_name = "Storage Blob Data Contributor"
   principal_id         = data.azurerm_client_config.current.object_id
 }
+resource "azurerm_resource_group" "identity" {
+  name     = "rg-tollgate-identity"
+  location = var.location
+}
